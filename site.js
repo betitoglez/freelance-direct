@@ -103,7 +103,7 @@ function suggestHomeLanguage() {
   if (!match || match === current) return;
 
   const invitation = {
-    en: "View this site in English",
+    es: "Ver la web en español",
     fr: "Voir le site en français",
     de: "Website auf Deutsch ansehen",
     it: "Visita il sito in italiano",
@@ -111,7 +111,7 @@ function suggestHomeLanguage() {
   };
   const notice = document.createElement("aside");
   notice.className = "language-suggestion wrap";
-  notice.setAttribute("aria-label", "Idioma sugerido");
+  notice.setAttribute("aria-label", "Suggested language");
 
   const accept = document.createElement("a");
   accept.href = languageLinks.get(match).href;
@@ -121,7 +121,7 @@ function suggestHomeLanguage() {
 
   const stay = document.createElement("button");
   stay.type = "button";
-  stay.textContent = "Seguir en español";
+  stay.textContent = "Continue in English";
   stay.addEventListener("click", () => {
     saveSetting(preferenceKey, current);
     languages.querySelector("summary").focus();

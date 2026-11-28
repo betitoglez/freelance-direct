@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DOMAIN = "https://freelance.direct/"
+DEFAULT_LANGUAGE = "en"
 CONTACT_EMAIL = "info@freelance.direct"
 STORE = "https://apps.apple.com/app/id6835072600"
 EDITIONS = {
@@ -27,7 +28,7 @@ def read_copy(folder, code):
     return json.loads((HERE / folder / f"{code}.json").read_text())
 
 
-def language_navigation(code, routes, prefix, label):
+def language_navigation(code, routes, prefix, label, default_route):
     links = []
     alternate = []
     for other, (name, _, flag) in EDITIONS.items():
@@ -38,7 +39,7 @@ def language_navigation(code, routes, prefix, label):
             f'<span class="flag" aria-hidden="true">{flag}</span>{name}</a>'
         )
         alternate.append(f'<link rel="alternate" hreflang="{other}" href="{DOMAIN}{routes[other]}">')
-    alternate.append(f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{routes["es"]}">')
+    alternate.append(f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{default_route}">')
     picker = (f'<details class="languages"><summary><span class="sr">{escape(label)} · </span>'
               f'{code.upper()}</summary><div class="language-links">{"".join(links)}</div></details>')
     return picker, "\n    ".join(alternate)
@@ -70,17 +71,20 @@ def build(output_root=ROOT):
         routes[kind] = {}
         for code in EDITIONS:
             base = "" if code == "es" else code + "/"
-            routes[kind][code] = base if kind == "home" else base + details[code][kind]["slug"] + "/"
+            routes[kind][code] = code + "/" if kind == "home" else base + details[code][kind]["slug"] + "/"
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for code, (_, og_locale, _) in EDITIONS.items():
         raw = read_copy("locales", code)
         copy = {key: escape(value) for key, value in raw.items()}
         for kind in SOCIAL_IMAGES:
             route = routes[kind][code]
-            prefix = "../" * route.count("/")
-            home_path = "" if kind == "home" else "../"
+            # The default homepage is served at both / and its explicit language URL.
+            default_home = kind == "home" and code == DEFAULT_LANGUAGE
+            prefix = "/" if default_home else "../" * route.count("/")
+            home_path = "" if kind == "home" else "/" + routes["home"][code]
             canonical = DOMAIN + route
-            picker, alternates = language_navigation(code, routes[kind], prefix, raw["language_label"])
+            default_route = "" if kind == "home" else routes[kind][DEFAULT_LANGUAGE]
+            picker, alternates = language_navigation(code, routes[kind], prefix, raw["language_label"], default_route)
             data = dict(copy, contact_email=CONTACT_EMAIL, prefix=prefix, home_path=home_path, language=code, canonical=canonical,
                         language_picker=picker, alternate_links=alternates, og_locale=og_locale,
                         social_image=DOMAIN + "assets/" + SOCIAL_IMAGES[kind], og_type="website")
@@ -119,7 +123,10 @@ def build(output_root=ROOT):
             data["schema"] = json.dumps({"@context": "https://schema.org", **schema}, ensure_ascii=False, indent=2)
             output = output_root / route
             output.mkdir(parents=True, exist_ok=True)
-            (output / "index.html").write_text(layouts["layout"].substitute(data))
+            html = layouts["layout"].substitute(data)
+            (output / "index.html").write_text(html)
+            if default_home:
+                (output_root / "index.html").write_text(html)
             ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = canonical
     ET.indent(sitemap)
     (output_root / "sitemap.xml").write_bytes(ET.tostring(sitemap, encoding="utf-8", xml_declaration=True) + b"\n")

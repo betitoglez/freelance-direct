@@ -1,5 +1,7 @@
 """Generate the static site and sitemap with python3 scripts/build.py."""
+import argparse
 import json
+import shutil
 from html import escape
 from pathlib import Path
 from string import Template
@@ -60,7 +62,7 @@ def detail_media(kind, prefix, copy):
         for icon, name, url in icons) + '</div>'
 
 
-def build():
+def build(output_root=ROOT):
     layouts = {key: Template((HERE / f"{key}.html.in").read_text()) for key in ("layout", "page", "detail")}
     details = {code: read_copy("details", code) for code in EDITIONS}
     routes = {}
@@ -115,13 +117,21 @@ def build():
                     "@type": "Service", "name": entry["title"], "provider": person}
                 schema.update(url=canonical, description=entry["intro"], image=data["social_image"])
             data["schema"] = json.dumps({"@context": "https://schema.org", **schema}, ensure_ascii=False, indent=2)
-            output = ROOT / route
+            output = output_root / route
             output.mkdir(parents=True, exist_ok=True)
             (output / "index.html").write_text(layouts["layout"].substitute(data))
             ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = canonical
     ET.indent(sitemap)
-    (ROOT / "sitemap.xml").write_bytes(ET.tostring(sitemap, encoding="utf-8", xml_declaration=True) + b"\n")
+    (output_root / "sitemap.xml").write_bytes(ET.tostring(sitemap, encoding="utf-8", xml_declaration=True) + b"\n")
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dist", action="store_true", help="Build a deployable site in dist/")
+    args = parser.parse_args()
+    target = ROOT / "dist" if args.dist else ROOT
+    build(target)
+    if args.dist:
+        shutil.copytree(ROOT / "assets", target / "assets", dirs_exist_ok=True)
+        for filename in ("site.css", "site.js", "robots.txt"):
+            shutil.copy2(ROOT / filename, target / filename)

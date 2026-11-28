@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DOMAIN = "https://freelance.direct/"
 DEFAULT_LANGUAGE = "en"
+SEARCH_CONSOLE_VERIFICATION = "FLkZxKR6uIa-cyNwfe0gdosCanck7E3bIleX15Hyb5Y"
 CONTACT_EMAIL = "info@freelance.direct"
 STORE = "https://apps.apple.com/app/id6835072600"
 EDITIONS = {
@@ -88,6 +89,10 @@ def build(output_root=ROOT):
             data = dict(copy, contact_email=CONTACT_EMAIL, prefix=prefix, home_path=home_path, language=code, canonical=canonical,
                         language_picker=picker, alternate_links=alternates, og_locale=og_locale,
                         social_image=DOMAIN + "assets/" + SOCIAL_IMAGES[kind], og_type="website")
+            data["verification_meta"] = (
+                f'    <meta name="google-site-verification" content="{SEARCH_CONSOLE_VERIFICATION}" />\n'
+                if default_home else ""
+            )
             person = {"@type": "Person", "@id": DOMAIN + "#berto", "name": "Berto González",
                       "image": DOMAIN + "assets/berto-avatar.webp", "url": DOMAIN}
             if kind == "home":

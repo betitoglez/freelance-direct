@@ -8,7 +8,7 @@
       name="description"
       content="${description}"
     />
-    <link rel="canonical" href="${canonical}" />
+${verification_meta}    <link rel="canonical" href="${canonical}" />
     ${alternate_links}
     <meta property="og:type" content="${og_type}" />
     <meta property="og:locale" content="${og_locale}" />

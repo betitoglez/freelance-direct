@@ -57,12 +57,88 @@ form?.addEventListener("submit", async (event) => {
 });
 
 const languages = document.querySelector(".languages");
+const languageLinks = new Map(
+  [...languages.querySelectorAll("a[hreflang]")].map(link => [link.hreflang, link])
+);
+const preferenceKey = "freelance.direct.language";
+const suggestionKey = "freelance.direct.languageSuggested";
+
+function readSetting(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function saveSetting(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // The language links still work when the browser blocks storage.
+  }
+}
+
+languages.addEventListener("click", event => {
+  const link = event.target.closest("a[hreflang]");
+  if (link) saveSetting(preferenceKey, link.hreflang);
+});
+
+function suggestHomeLanguage() {
+  const { pathname, hash, search } = window.location;
+  if (pathname !== "/" || hash || search) return;
+
+  const current = document.documentElement.lang;
+  const savedLink = languageLinks.get(readSetting(preferenceKey));
+  if (savedLink) {
+    if (savedLink.hreflang !== current) window.location.replace(savedLink.href);
+    return;
+  }
+  if (readSetting(suggestionKey)) return;
+
+  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const match = preferences
+    .map(tag => tag?.toLowerCase().split("-")[0])
+    .find(code => languageLinks.has(code));
+  if (!match || match === current) return;
+
+  const invitation = {
+    en: "View this site in English",
+    fr: "Voir le site en français",
+    de: "Website auf Deutsch ansehen",
+    it: "Visita il sito in italiano",
+    pt: "Ver o site em português",
+  };
+  const notice = document.createElement("aside");
+  notice.className = "language-suggestion wrap";
+  notice.setAttribute("aria-label", "Idioma sugerido");
+
+  const accept = document.createElement("a");
+  accept.href = languageLinks.get(match).href;
+  accept.lang = accept.hreflang = match;
+  accept.textContent = invitation[match];
+  accept.addEventListener("click", () => saveSetting(preferenceKey, match));
+
+  const stay = document.createElement("button");
+  stay.type = "button";
+  stay.textContent = "Seguir en español";
+  stay.addEventListener("click", () => {
+    saveSetting(preferenceKey, current);
+    languages.querySelector("summary").focus();
+    notice.remove();
+  });
+  notice.append(accept, stay);
+  document.querySelector(".mast").after(notice);
+  saveSetting(suggestionKey, "1");
+}
+
 function syncLanguageLinks() {
-  for (const link of languages.querySelectorAll("a")) {
+  for (const link of languageLinks.values()) {
     link.hash = window.location.hash;
   }
 }
 syncLanguageLinks();
+suggestHomeLanguage();
 window.addEventListener("hashchange", syncLanguageLinks);
 document.addEventListener("click", (event) => {
   if (!languages.contains(event.target)) languages.open = false;

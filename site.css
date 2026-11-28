@@ -705,6 +705,30 @@ footer small {
 .language-links a[aria-current] {
   background: #eae8df;
 }
+.language-suggestion {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--hair);
+  font-size: 0.95rem;
+}
+.language-suggestion a,
+.language-suggestion button {
+  padding: 0.5rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.language-suggestion a {
+  color: var(--red);
+  font-weight: 650;
+}
+.language-suggestion button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
 .hero-copy,
 .split > * {
   min-width: 0;

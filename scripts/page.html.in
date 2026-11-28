@@ -214,7 +214,16 @@
                 maxlength="2500"
               ></textarea>
             </label>
-            <p class="fine">${notice} <a class="text-link" href="https://formsubmit.co/privacy.pdf">${privacy}</a></p>
+            <div class="fine form-privacy">
+              <p>${privacy_summary} <a class="text-link" href="mailto:${contact_email}">${contact_email}</a>.</p>
+              <details>
+                <summary>${privacy_details}</summary>
+                <p>${privacy_purpose}</p>
+                <p>${privacy_providers} <a class="text-link" href="https://formsubmit.co/privacy.pdf">${privacy}</a></p>
+                <p>${privacy_retention}</p>
+                <p>${privacy_rights} <a class="text-link" href="https://www.aepd.es/">${privacy_authority}</a>.</p>
+              </details>
+            </div>
             <button class="button light" type="submit">${send}</button>
             <p id="mail-status" role="status"></p>
           </form>

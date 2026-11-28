@@ -433,6 +433,24 @@ dd {
   color: #cccac2;
   max-width: 50ch;
 }
+.contact .form-privacy {
+  max-width: 62ch;
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+.form-privacy summary {
+  margin-top: 0.5rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.form-privacy summary:focus-visible {
+  outline: 3px solid #3986f5;
+  outline-offset: 4px;
+}
+.form-privacy details p {
+  margin-top: 0.6rem;
+}
 .fields {
   display: grid;
   grid-template-columns: 1fr 1fr;

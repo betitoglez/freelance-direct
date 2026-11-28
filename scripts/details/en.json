@@ -1,0 +1,62 @@
+{
+  "apps": {
+    "slug": "mobile-app-development",
+    "title": "Mobile app development",
+    "intro": "What should someone be able to do with your app on their phone? We start with that task, sketch it and test it together before deciding what to build for the first release.",
+    "sections": [
+      {
+        "heading": "A prototype you can try",
+        "body": "From €2,700, I design and connect the screens for one main user journey. You can walk through the clickable prototype with your team or put it in front of future users before investing in development."
+      },
+      {
+        "heading": "From screens to a working app",
+        "body": "For a full app, we agree on supported devices, what data to store and which integrations are needed. I build the flow, test loading and error states, and prepare the release. Implementation and publishing are quoted separately from the prototype."
+      },
+      {
+        "heading": "An example you can hold",
+        "body": "Game Timer ± is available for iPhone and Apple Watch. The case study shows how I adapted the controls for the same game to two very different screen sizes."
+      }
+    ],
+    "cta": "Tell me about your app"
+  },
+  "web": {
+    "slug": "custom-web-design",
+    "title": "Custom web design",
+    "intro": "A service website should help a visitor decide whether to get in touch. I shape the content, design and implementation around what your visitor needs to know before taking that step.",
+    "sections": [
+      {
+        "heading": "What a landing page includes",
+        "body": "From €1,800, I design and build one page with an agreed content structure, a layout for phones and desktops, a contact form and launch support. Hosting and third-party services are quoted separately."
+      },
+      {
+        "heading": "From sketch to browser",
+        "body": "We organise your content and choose the main action you want visitors to take. After reviewing the design together, I build the page with semantic HTML, keyboard navigation and search metadata."
+      },
+      {
+        "heading": "Room to grow",
+        "body": "If you need more pages, a content management system or API integrations, we define those deliverables before I quote. I can also work alongside your team at €450 per day."
+      }
+    ],
+    "cta": "Let’s talk about your website"
+  },
+  "timer": {
+    "slug": "game-timer",
+    "title": "Game Timer ±",
+    "intro": "A timer for games where the rules change the clock. The challenge was to let the organiser apply a penalty or reward a correct answer while keeping an eye on both teams.",
+    "sections": [
+      {
+        "heading": "Two teams, two clocks",
+        "body": "The iPhone shows both clocks at once. Each team has its own colour and controls, with a shared button to start or pause both timers together. Preset adjustments of 1, 2, 5 and 10 minutes keep the keyboard out of the game."
+      },
+      {
+        "heading": "The game on your wrist",
+        "body": "On Apple Watch I kept both times in view and grouped the controls around the selected team. The watch works independently. Once it reconnects to the iPhone, the organiser can continue the session on either device."
+      },
+      {
+        "heading": "Resume without counting a move twice",
+        "body": "I built the app in Swift and SwiftUI. Each device saves the session and shares changes with the other. I tested that a penalty received twice is applied just once, and that the organiser can choose which session to keep if both devices were edited independently."
+      }
+    ],
+    "cta": "View Game Timer on the App Store"
+  }
+}

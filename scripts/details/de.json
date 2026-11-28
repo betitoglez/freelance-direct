@@ -1,0 +1,62 @@
+{
+  "apps": {
+    "slug": "mobile-app-entwicklung",
+    "title": "Entwicklung mobiler Apps",
+    "intro": "Welche Aufgabe soll jemand mit Ihrer App auf dem Smartphone erledigen können? Gemeinsam skizzieren und testen wir zuerst diesen Ablauf. Danach entscheiden wir, was in die erste Version gehört.",
+    "sections": [
+      {
+        "heading": "Ein Prototyp zum Ausprobieren",
+        "body": "Ab 2.700 € gestalte ich die Ansichten für einen zentralen Nutzungsvorgang und verbinde sie zu einem klickbaren Prototyp. So können Sie die Idee mit Ihrem Team durchspielen oder künftigen Nutzern zeigen, bevor Sie in die Entwicklung investieren."
+      },
+      {
+        "heading": "Vom Entwurf zur fertigen App",
+        "body": "Für die vollständige App legen wir Zielgeräte, gespeicherte Daten und nötige Anbindungen fest. Ich entwickle den Ablauf, teste Lade- und Fehlerzustände und bereite die Auslieferung vor. Umsetzung und Veröffentlichung erhalten ein eigenes Angebot."
+      },
+      {
+        "heading": "Ein Beispiel zum Anfassen",
+        "body": "Game Timer ± ist für iPhone und Apple Watch erhältlich. In der Fallstudie zeige ich, wie sich dasselbe Spiel auf zwei sehr unterschiedlichen Bildschirmgrößen steuern lässt."
+      }
+    ],
+    "cta": "Erzählen Sie mir von Ihrer App"
+  },
+  "web": {
+    "slug": "individuelles-webdesign",
+    "title": "Individuelles Webdesign",
+    "intro": "Eine Website soll Interessenten die Entscheidung erleichtern, ob sie mit Ihnen Kontakt aufnehmen. Ich richte Inhalte, Gestaltung und Entwicklung an den Fragen aus, die Besucher vorher klären möchten.",
+    "sections": [
+      {
+        "heading": "Was eine Landingpage umfasst",
+        "body": "Ab 1.800 € gestalte und entwickle ich eine Seite mit abgestimmter Inhaltsstruktur, Layouts für Smartphone und Desktop, Kontaktformular und Veröffentlichung. Hosting und externe Dienste werden separat kalkuliert."
+      },
+      {
+        "heading": "Von der Skizze in den Browser",
+        "body": "Wir ordnen Ihre Inhalte und legen fest, welche Handlung im Mittelpunkt steht. Nach der gemeinsamen Designprüfung setze ich die Seite mit semantischem HTML, Tastaturnavigation und Metadaten für Suchmaschinen um."
+      },
+      {
+        "heading": "Wenn Ihr Projekt wächst",
+        "body": "Weitere Seiten, ein Redaktionssystem oder API-Anbindungen können hinzukommen. Vor dem Angebot vereinbaren wir, was genau geliefert wird. Ich kann Ihr Team auch tageweise für 450 € pro Tag unterstützen."
+      }
+    ],
+    "cta": "Besprechen wir Ihre Website"
+  },
+  "timer": {
+    "slug": "game-timer",
+    "title": "Game Timer ±",
+    "intro": "Eine Stoppuhr für Spiele, bei denen sich die Zeit nach den Spielregeln ändert. Die Spielleitung sollte Strafen vergeben oder richtige Antworten belohnen können und dabei beide Teams im Blick behalten.",
+    "sections": [
+      {
+        "heading": "Zwei Teams, zwei Uhren",
+        "body": "Auf dem iPhone sind beide Zeiten gleichzeitig sichtbar. Jedes Team hat seine eigene Farbe und eigene Bedienelemente. Mit einer gemeinsamen Taste lassen sich beide Uhren starten oder anhalten. Zeitschritte von 1, 2, 5 und 10 Minuten ersparen die Tastatureingabe während des Spiels."
+      },
+      {
+        "heading": "Das Spiel am Handgelenk",
+        "body": "Auf der Apple Watch bleiben beide Zeiten sichtbar. Die Bedienelemente beziehen sich auf das ausgewählte Team. Die Uhr funktioniert eigenständig. Sobald sie wieder mit dem iPhone verbunden ist, kann man die Partie auf beiden Geräten fortsetzen."
+      },
+      {
+        "heading": "Weiterspielen, ohne doppelt zu zählen",
+        "body": "Ich habe die App mit Swift und SwiftUI entwickelt. Jedes Gerät speichert die Partie lokal und übermittelt Änderungen an das andere. Ich habe geprüft, dass eine doppelt empfangene Zeitstrafe nur einmal zählt. Wurde eine Partie auf beiden Geräten unabhängig geändert, lässt sich der gewünschte Spielstand auswählen."
+      }
+    ],
+    "cta": "Game Timer im App Store ansehen"
+  }
+}

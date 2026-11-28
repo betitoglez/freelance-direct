@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="${language}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${title}</title>
+    <meta
+      name="description"
+      content="${description}"
+    />
+    <link rel="canonical" href="${canonical}" />
+    ${alternate_links}
+    <meta property="og:type" content="${og_type}" />
+    <meta property="og:locale" content="${og_locale}" />
+    <meta
+      property="og:title"
+      content="${og_title}"
+    />
+    <meta
+      property="og:description"
+      content="${og_desc}"
+    />
+    <meta property="og:url" content="${canonical}" />
+    <meta
+      property="og:image"
+      content="${social_image}"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f9f8f4" />
+    <link rel="icon" href="${prefix}assets/mark.svg" />
+    <link rel="stylesheet" href="${prefix}site.css" />
+    <script src="${prefix}site.js" defer></script>
+    <script type="application/ld+json">
+      ${schema}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#principal">${skip}</a>
+    <header class="mast wrap">
+      <a class="brand" href="${home_path}#principal" aria-label="${home}"
+        ><img
+          src="${prefix}assets/mark.svg"
+          alt=""
+          width="31"
+          height="31"
+        />freelance<span>.direct</span></a
+      >
+      <nav aria-label="${nav}">
+        <a href="${home_path}#portfolio">${portfolio}</a><a href="${home_path}#sobre-mi">${about}</a
+        ><a href="${home_path}#tarifas">${rates}</a
+        ><a class="nav-contact" href="${home_path}#contacto"
+          >${talk} <span aria-hidden="true">✳</span></a
+        >
+      </nav>
+      ${language_picker}
+    </header>
+    ${main}
+    <footer class="wrap">
+      <a class="brand" href="${home_path}#principal"
+        ><img
+          src="${prefix}assets/mark.svg"
+          width="24"
+          height="24"
+          alt=""
+        />freelance<span>.direct</span></a
+      ><small>© Berto González</small>
+    </footer>
+  </body>
+</html>

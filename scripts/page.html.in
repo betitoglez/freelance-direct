@@ -1,0 +1,223 @@
+    <main id="principal">
+      <section class="hero wrap" aria-labelledby="intro">
+        <div class="hero-copy">
+          <p class="eyebrow byline"><img src="${prefix}assets/berto-avatar.webp" alt="" width="46" height="46"> Berto González</p>
+          <h1 id="intro">${design}<br /> ${hero_apps} <em>${hero_em}</em></h1>
+          <p class="lead">${intro} </p>
+          <div class="actions">
+            <a class="button dark" href="#portfolio">${view_projects}</a
+            ><a class="text-link" href="#contacto">${idea}</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img
+            src="${prefix}assets/estudio.webp"
+            width="1360"
+            height="1020"
+            fetchpriority="high"
+            alt="${hero_alt}"
+          />
+        </figure>
+      </section>
+      <nav class="service-strip wrap" aria-label="${services}"><span class="eyebrow">${services}</span><a href="${web_url}">${web_title}</a><a href="${apps_url}">${apps_title}</a></nav>
+      <section id="portfolio" class="section portfolio">
+        <div class="wrap">
+          <p class="eyebrow"><span></span> ${portfolio}</p>
+          <div class="section-head">
+            <h2>${selected1} <em>${selected2}</em></h2>
+            <div
+              class="filters"
+              aria-label="${filter}"
+              role="group"
+              hidden
+            >
+              <button aria-pressed="true" data-filter="todo">${all}</button
+              ><button aria-pressed="false" data-filter="web">${web}</button
+              ><button aria-pressed="false" data-filter="apps">${apps}</button>
+            </div>
+          </div>
+          <div class="projects">
+            <article class="project" data-kind="web">
+              <div class="visual">
+                <img
+                  src="${prefix}assets/concepto.webp"
+                  alt="${concept_alt}"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                />
+              </div>
+              <div class="meta">${design} <b>/</b> ${concept}</div>
+              <h3>Forma Studio</h3>
+              <p>${forma_text} </p>
+            </article>
+            <article class="project" data-kind="apps">
+              <div class="visual timer-art">
+                <div class="timer-type" aria-hidden="true">
+                  Game<br /> Timer<span> ±</span>
+                </div>
+                <img
+                  class="phone"
+                  src="${prefix}assets/timer-screen.webp"
+                  width="510"
+                  height="1109"
+                  alt="${timer_alt}"
+                  loading="lazy"
+                />
+              </div>
+              <div class="meta">${mobile} <b>/</b> ${iphone_watch}</div>
+              <h3>Game Timer ±</h3>
+              <p>${timer_text} </p>
+              <a class="text-link case-link" href="${timer_url}">${case_link}</a>
+              <a
+                class="text-link"
+                href="https://apps.apple.com${store_path}game-timer/id6835072600"
+                >${store}</a
+              >
+            </article>
+            <article class="project compact" data-kind="apps">
+              <img
+                src="${prefix}assets/zombie.webp"
+                width="80"
+                height="80"
+                alt=""
+                loading="lazy"
+              />
+              <div>
+                <div class="meta">${game}</div>
+                <h3>Escape from Zombie School</h3>
+                <p>${zombie_text} </p>
+                <a
+                  class="text-link"
+                  href="https://apps.apple.com${store_path}escape-from-zombie-school/id6814622810"
+                  >${store}</a
+                >
+              </div>
+            </article>
+            <article class="project compact" data-kind="apps">
+              <img
+                src="${prefix}assets/poodle.webp"
+                width="80"
+                height="80"
+                alt=""
+                loading="lazy"
+              />
+              <div>
+                <div class="meta">${game}</div>
+                <h3>My Poodle</h3>
+                <p>${poodle_text} </p>
+                <a
+                  class="text-link"
+                  href="https://apps.apple.com${store_path}mi-caniche-mascota-virtual/id6836995483"
+                  >${store}</a
+                >
+              </div>
+            </article>
+
+          </div>
+          <p class="sr" aria-live="polite" id="filter-status" data-message="${count_message}"></p>
+        </div>
+      </section>
+      <section id="sobre-mi" class="about section">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow"><span></span> ${about}</p>
+            <h2>${about1}<br /> <em>${about2}</em></h2>
+            <div class="person">
+              <img
+                src="${prefix}assets/berto-avatar.webp"
+                width="58"
+                height="58"
+                alt="${portrait_alt}"
+                loading="lazy"
+              />
+              <div>
+                <strong>Berto González</strong
+                ><small>${madrid}</small>
+              </div>
+            </div>
+          </div>
+          <div class="about-copy">
+            <p>${about_text} </p>
+            <dl>
+              <dt><a class="service-link" href="${web_url}">${web_service}</a></dt>
+              <dd>${web_text} </dd>
+              <dt><a class="service-link" href="${apps_url}">${apps_service}</a></dt>
+              <dd>${apps_text} </dd>
+              <dt>${architecture}</dt>
+              <dd>${arch_text} </dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section id="tarifas" class="section wrap">
+        <p class="eyebrow"><span></span> ${rates}</p>
+        <h2>${rates1} <em>${rates2}</em></h2>
+        <p class="intro-text">${rates_text} </p>
+        <div class="rates">
+          <article>
+            <h3>${day}</h3>
+            <p class="price">${price_day}<small> ${per_day}</small></p>
+            <p>${day_text}</p>
+          </article>
+          <article>
+            <h3><a class="service-link" href="${web_url}">${landing}</a></h3>
+            <p class="price"><small>${from} </small>${price_landing}</p>
+            <p>${landing_text} </p>
+          </article>
+          <article>
+            <h3><a class="service-link" href="${apps_url}">${prototype}</a></h3>
+            <p class="price"><small>${from} </small>${price_prototype}</p>
+            <p>${prototype_text} </p>
+          </article>
+        </div>
+        <p class="fine">${taxes} </p>
+      </section>
+      <section id="contacto" class="section contact">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow"><span></span> ${contact}</p>
+            <h2>${contact1}<br /> <em>${contact2}</em></h2>
+            <p>${question}</p>
+            <a class="text-link" href="mailto:${contact_email}"
+              >${contact_email}</a
+            >
+          </div>
+          <form id="brief" action="https://formsubmit.co/${contact_email}" method="post"
+            data-api="https://formsubmit.co/ajax/${contact_email}"
+            data-sending="${sending}" data-sent="${sent}" data-error="${failure}" data-pending="${pending}">
+            <input type="hidden" name="_subject" value="freelance.direct · ${contact}">
+            <input type="hidden" name="language" value="${language}">
+            <input class="bot-field" type="text" name="_honey" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <div class="fields">
+              <label
+                >${name}<input
+                  name="nombre"
+                  autocomplete="name"
+                  required
+                  maxlength="100" /></label
+              ><label
+                >${email}<input
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  maxlength="254"
+              /></label>
+            </div>
+            <label
+              >${project}<textarea
+                name="proyecto"
+                rows="4"
+                placeholder="${placeholder}"
+                required
+                maxlength="2500"
+              ></textarea>
+            </label>
+            <p class="fine">${notice} <a class="text-link" href="https://formsubmit.co/privacy.pdf">${privacy}</a></p>
+            <button class="button light" type="submit">${send}</button>
+            <p id="mail-status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>

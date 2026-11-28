@@ -1,0 +1,15 @@
+<main class="detail" id="principal">
+  <section class="detail-hero wrap">
+    <div>
+      <p class="eyebrow"><span></span> ${category}</p>
+      <h1>${detail_title}</h1>
+      <p class="lead">${detail_intro}</p>
+      <div class="actions"><a class="button dark" href="${cta_url}">${detail_cta}</a></div>
+    </div>
+    ${media}
+  </section>
+  <div class="detail-body wrap">
+    <div class="detail-copy">${sections}</div>
+    <aside class="related"><p class="eyebrow">${related}</p>${related_links}</aside>
+  </div>
+</main>

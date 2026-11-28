@@ -1,0 +1,62 @@
+{
+  "apps": {
+    "slug": "desarrollo-apps-moviles",
+    "title": "Desarrollo de apps móviles",
+    "intro": "¿Tu idea cabe en una pantalla? Empezamos por la tarea que alguien debería poder completar con el móvil. La dibujamos, la probamos y decidimos qué merece pasar a la primera versión.",
+    "sections": [
+      {
+        "heading": "Un prototipo que puedes probar",
+        "body": "Desde 2.700 € diseño las pantallas de un flujo principal y las conecto en un prototipo navegable. Puedes recorrerlo con tu equipo o enseñárselo a futuros usuarios antes de invertir en el desarrollo."
+      },
+      {
+        "heading": "De las pantallas a la aplicación",
+        "body": "Para la app completa acordamos dispositivos, datos que se guardan e integraciones necesarias. Desarrollo el flujo, pruebo sus estados de carga y error y preparo la versión para su distribución. La implementación y la publicación tienen presupuesto propio."
+      },
+      {
+        "heading": "Una referencia en tu mano",
+        "body": "Game Timer ± está disponible para iPhone y Apple Watch. Su caso muestra cómo adapté el control de una misma partida a dos pantallas de tamaños muy distintos."
+      }
+    ],
+    "cta": "Cuéntame qué app tienes en mente"
+  },
+  "web": {
+    "slug": "diseno-web-a-medida",
+    "title": "Diseño web a medida",
+    "intro": "Una web de servicios debería ayudar a decidir si merece la pena escribirte. Trabajo el contenido, el diseño y el desarrollo en torno a lo que tu visitante necesita saber antes de dar ese paso.",
+    "sections": [
+      {
+        "heading": "Qué incluye una landing",
+        "body": "Desde 1.800 € diseño y desarrollo una página con una estructura de contenidos acordada, una interfaz adaptada a móvil y escritorio, formulario de contacto y puesta en marcha. Los servicios de terceros y el alojamiento se calculan aparte."
+      },
+      {
+        "heading": "Del boceto al navegador",
+        "body": "Primero ordenamos lo que quieres contar y elegimos una acción principal. Después revisamos el diseño en pantalla y construyo la página con HTML semántico, navegación por teclado y metadatos para buscadores."
+      },
+      {
+        "heading": "Cuando el proyecto crece",
+        "body": "Si necesitas otras páginas, un gestor de contenidos o conectar herramientas mediante una API, definimos esos entregables antes de presupuestarlos. También puedo incorporarme a tu equipo por 450 € la jornada."
+      }
+    ],
+    "cta": "Hablemos de tu web"
+  },
+  "timer": {
+    "slug": "game-timer",
+    "title": "Game Timer ±",
+    "intro": "Un cronómetro para partidas en las que las reglas cambian el tiempo. El reto era permitir que quien dirige el juego aplique una penalización o premie un acierto mientras sigue pendiente de los dos equipos.",
+    "sections": [
+      {
+        "heading": "Dos equipos, dos tiempos",
+        "body": "En iPhone se ven ambos marcadores a la vez. Cada equipo tiene su color y controles propios, y un botón permite iniciar o pausar ambos relojes juntos. Los ajustes de 1, 2, 5 y 10 minutos evitan tener que abrir un teclado en plena partida."
+      },
+      {
+        "heading": "La partida en la muñeca",
+        "body": "En Apple Watch conservé a la vista los dos tiempos y concentré los ajustes en el equipo seleccionado. El reloj funciona por su cuenta. Al reconectarlo al iPhone, se puede continuar la partida en cualquiera de los dos dispositivos."
+      },
+      {
+        "heading": "Recuperar sin repetir una jugada",
+        "body": "Implementé la app en Swift y SwiftUI. Cada dispositivo guarda la partida y comparte los cambios con el otro. Probé que una penalización recibida dos veces se aplique una sola vez y que, si ambos dispositivos se modifican por separado, se pueda elegir qué partida conservar."
+      }
+    ],
+    "cta": "Ver Game Timer en la App Store"
+  }
+}

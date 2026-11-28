@@ -1,0 +1,62 @@
+{
+  "apps": {
+    "slug": "developpement-applications-mobiles",
+    "title": "Développement d’applications mobiles",
+    "intro": "Quelle tâche doit-on pouvoir accomplir sur son téléphone avec votre application ? Nous commençons par la dessiner et la tester ensemble avant de choisir ce qui figurera dans la première version.",
+    "sections": [
+      {
+        "heading": "Un prototype à essayer",
+        "body": "À partir de 2 700 €, je conçois les écrans d’un parcours principal et les relie dans un prototype cliquable. Vous pouvez le parcourir avec votre équipe ou le présenter à de futurs utilisateurs avant d’investir dans le développement."
+      },
+      {
+        "heading": "Des écrans à l’application",
+        "body": "Pour l’application complète, nous définissons les appareils compatibles, les données à conserver et les intégrations nécessaires. Je développe le parcours, teste les états de chargement et d’erreur, puis prépare la distribution. Le développement et la publication font l’objet d’un devis distinct du prototype."
+      },
+      {
+        "heading": "Un exemple à portée de main",
+        "body": "Game Timer ± est disponible sur iPhone et Apple Watch. L’étude de cas montre comment j’ai adapté les commandes d’une même partie à deux formats d’écran très différents."
+      }
+    ],
+    "cta": "Parlons de votre application"
+  },
+  "web": {
+    "slug": "creation-site-web-sur-mesure",
+    "title": "Création de sites web sur mesure",
+    "intro": "Un site de services doit permettre à ses visiteurs de décider s’ils souhaitent vous contacter. Je construis les contenus, le design et le site autour des questions qu’ils se posent avant de vous écrire.",
+    "sections": [
+      {
+        "heading": "Ce que comprend une page de campagne",
+        "body": "À partir de 1 800 €, je conçois et développe une page avec une structure de contenu définie ensemble, une interface pour mobile et ordinateur, un formulaire de contact et la mise en ligne. L’hébergement et les services tiers sont chiffrés séparément."
+      },
+      {
+        "heading": "De l’esquisse au navigateur",
+        "body": "Nous organisons vos contenus et choisissons l’action principale attendue du visiteur. Après validation du design, je réalise la page en HTML sémantique et prévois une navigation au clavier ainsi que des métadonnées pour les moteurs de recherche."
+      },
+      {
+        "heading": "Si vos besoins évoluent",
+        "body": "Si vous souhaitez ajouter des pages, un outil de gestion de contenu ou une connexion à une API, nous précisons ce que je dois livrer avant d’en chiffrer la réalisation. Je peux aussi rejoindre votre équipe au tarif de 450 € par jour."
+      }
+    ],
+    "cta": "Parlons de votre site"
+  },
+  "timer": {
+    "slug": "game-timer",
+    "title": "Game Timer ±",
+    "intro": "Un chronomètre pour les jeux où les règles modifient le temps. L’enjeu était de permettre à la personne qui anime la partie d’appliquer une pénalité ou de récompenser une bonne réponse tout en gardant les deux équipes à l’œil.",
+    "sections": [
+      {
+        "heading": "Deux équipes, deux chronos",
+        "body": "Sur iPhone, les deux temps s’affichent ensemble. Chaque équipe a sa couleur et ses commandes, et un bouton permet de démarrer ou de suspendre les deux chronos simultanément. Les réglages de 1, 2, 5 et 10 minutes évitent d’ouvrir le clavier en pleine partie."
+      },
+      {
+        "heading": "La partie au poignet",
+        "body": "Sur Apple Watch, j’ai gardé les deux temps visibles et regroupé les commandes autour de l’équipe sélectionnée. La montre fonctionne de manière autonome. Après reconnexion à l’iPhone, on peut poursuivre la partie sur l’un ou l’autre des appareils."
+      },
+      {
+        "heading": "Reprendre sans compter un coup deux fois",
+        "body": "J’ai développé l’application en Swift et SwiftUI. Chaque appareil conserve la partie et transmet ses modifications à l’autre. J’ai vérifié qu’une pénalité reçue en double ne s’applique qu’une fois et que l’on peut choisir la partie à garder si les deux appareils ont été modifiés séparément."
+      }
+    ],
+    "cta": "Voir Game Timer sur l’App Store"
+  }
+}

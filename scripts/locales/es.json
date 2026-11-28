@@ -81,15 +81,14 @@
   "sent": "Gracias. Tu consulta se ha enviado.",
   "failure": "No se ha podido confirmar el envío. Puedes volver a intentarlo o escribirme por correo.",
   "email_draft": "Abrir un borrador de correo",
-  "pending": "El buzón está pendiente de activación. Para contactar ahora, utiliza el correo que aparece junto al formulario.",
   "privacy_summary": "Berto González (freelance.direct) usa tu nombre, correo electrónico y mensaje para atender tu consulta. Para ejercer tus derechos, escribe a",
   "privacy_details": "Más información sobre el uso de tus datos",
   "privacy_purpose": "Uso los datos para responder y dar seguimiento a tu consulta. Si solicitas un presupuesto o información para contratar un servicio, la base jurídica son las medidas precontractuales que solicitas. Para las demás consultas, la base es el interés legítimo de gestionar el contacto profesional. Necesito tu correo y tu mensaje para poder responderte.",
-  "privacy_providers": "FormSubmit recibe y reenvía los datos del formulario. IONOS y Gmail intervienen en la recepción y gestión del correo.",
-  "privacy_retention": "FormSubmit indica que conserva los envíos durante 30 días. Conservo la correspondencia el tiempo necesario para atender la consulta y, si procede, cumplir obligaciones legales o gestionar reclamaciones.",
+  "privacy_providers": "Formspree procesa, almacena y reenvía los envíos del formulario. IONOS y Gmail intervienen en la recepción y gestión del correo. Formspree indica que utiliza cláusulas contractuales tipo como garantía para las transferencias internacionales de datos.",
+  "privacy_retention": "Conservo la correspondencia el tiempo necesario para atender la consulta y, si procede, cumplir obligaciones legales o gestionar reclamaciones.",
   "privacy_rights": "Puedes solicitar acceso, rectificación, supresión, limitación, portabilidad u oposición, según corresponda, en el correo indicado arriba. También puedes reclamar ante la",
   "privacy_authority": "Agencia Española de Protección de Datos",
-  "privacy": "Privacidad de FormSubmit",
+  "privacy": "Privacidad de Formspree",
   "related": "También te puede interesar",
   "watch_alt": "Game Timer en Apple Watch con los tiempos de ambos equipos"
 }

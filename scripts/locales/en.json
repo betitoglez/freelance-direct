@@ -81,15 +81,14 @@
   "sent": "Thank you. Your enquiry has been sent.",
   "failure": "Your submission could not be confirmed. Please try again or email me directly.",
   "email_draft": "Open an email draft",
-  "pending": "The inbox is awaiting activation. To get in touch now, use the email address beside the form.",
   "privacy_summary": "Berto González (freelance.direct) uses your name, email address and message to handle your enquiry. To exercise your data protection rights, email",
   "privacy_details": "More about how your data is used",
   "privacy_purpose": "I use your data to respond to and follow up on your enquiry. For quotes and questions about hiring me, the legal basis is taking steps at your request before entering into a contract. For other enquiries, the basis is my legitimate interest in handling professional correspondence. I need your email address and message to reply.",
-  "privacy_providers": "FormSubmit receives and forwards the form data. IONOS and Gmail help deliver and manage the email.",
-  "privacy_retention": "FormSubmit states that it retains submissions for 30 days. I keep the correspondence for as long as needed to deal with your enquiry and, where applicable, meet legal obligations or handle claims.",
+  "privacy_providers": "Formspree processes, stores and forwards form submissions. IONOS and Gmail help deliver and manage the email. Formspree states that it relies on Standard Contractual Clauses as a safeguard for international data transfers.",
+  "privacy_retention": "I keep the correspondence for as long as needed to deal with your enquiry and, where applicable, meet legal obligations or handle claims.",
   "privacy_rights": "Where applicable, you can request access, rectification, erasure, restriction or portability, or object to processing, by writing to the address above. You can also lodge a complaint with the",
   "privacy_authority": "Spanish Data Protection Agency (AEPD)",
-  "privacy": "FormSubmit privacy policy",
+  "privacy": "Formspree privacy policy",
   "related": "Related work and services",
   "watch_alt": "Game Timer on Apple Watch showing both teams’ times"
 }

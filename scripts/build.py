@@ -13,6 +13,8 @@ DOMAIN = "https://freelance.direct/"
 DEFAULT_LANGUAGE = "en"
 SEARCH_CONSOLE_VERIFICATION = "FLkZxKR6uIa-cyNwfe0gdosCanck7E3bIleX15Hyb5Y"
 CONTACT_EMAIL = "info@freelance.direct"
+FORMSPREE_FORM_ID = "xppdejnz"
+FORMSPREE_ENDPOINT = f"https://formspree.io/f/{FORMSPREE_FORM_ID}"
 STORE = "https://apps.apple.com/app/id6835072600"
 EDITIONS = {
     "es": ("Español", "es_ES", "🇪🇸"), "en": ("English", "en_GB", "🇬🇧"),
@@ -88,6 +90,7 @@ def build(output_root=ROOT):
             picker, alternates = language_navigation(code, routes[kind], prefix, raw["language_label"], default_route)
             data = dict(copy, contact_email=CONTACT_EMAIL, prefix=prefix, home_path=home_path, language=code, canonical=canonical,
                         language_picker=picker, alternate_links=alternates, og_locale=og_locale,
+                        form_endpoint=FORMSPREE_ENDPOINT,
                         social_image=DOMAIN + "assets/" + SOCIAL_IMAGES[kind], og_type="website")
             data["verification_meta"] = (
                 f'    <meta name="google-site-verification" content="{SEARCH_CONSOLE_VERIFICATION}" />\n'
@@ -139,23 +142,11 @@ def build(output_root=ROOT):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    output = parser.add_mutually_exclusive_group()
-    output.add_argument("--dist", action="store_true", help="Build static files in dist/")
-    output.add_argument("--worker", action="store_true", help="Build the Sites Worker and its assets in dist/")
+    parser.add_argument("--dist", action="store_true", help="Build a deployable site in dist/")
     args = parser.parse_args()
-    target = ROOT / "dist" / "client" if args.worker else ROOT / "dist" if args.dist else ROOT
+    target = ROOT / "dist" if args.dist else ROOT
     build(target)
-    if args.dist or args.worker:
+    if args.dist:
         shutil.copytree(ROOT / "assets", target / "assets", dirs_exist_ok=True)
         for filename in ("site.css", "site.js", "robots.txt"):
             shutil.copy2(ROOT / filename, target / filename)
-    if args.worker:
-        server = ROOT / "dist" / "server"
-        server.mkdir(parents=True, exist_ok=True)
-        subjects = {code: "freelance.direct · " + read_copy("locales", code)["contact"] for code in EDITIONS}
-        config = {
-            "providerUrl": f"https://formsubmit.co/ajax/{CONTACT_EMAIL}",
-            "subjects": subjects,
-        }
-        worker = (ROOT / "worker" / "index.js").read_text()
-        (server / "index.js").write_text("const contactConfig = " + json.dumps(config, ensure_ascii=False) + ";\n\n" + worker)

@@ -26,10 +26,11 @@ form?.addEventListener("submit", async (event) => {
   if (button.disabled) return;
   const status = document.querySelector("#mail-status");
   const draft = document.querySelector("#mail-draft");
-  const fields = Object.fromEntries(new FormData(form));
+  const data = new FormData(form);
+  const fields = Object.fromEntries(data);
   if (draft) {
-    const subject = encodeURIComponent(fields._subject);
-    const body = encodeURIComponent(`${fields.proyecto}\r\n\r\n${fields.nombre}\r\n${fields.email}`);
+    const subject = encodeURIComponent(fields.subject);
+    const body = encodeURIComponent(`${fields.message}\r\n\r\n${fields.name}\r\n${fields.email}`);
     draft.href = `mailto:${draft.pathname}?subject=${subject}&body=${body}`;
     draft.hidden = true;
   }
@@ -38,23 +39,18 @@ form?.addEventListener("submit", async (event) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20000);
   try {
-    const response = await fetch(form.dataset.api, {
+    const response = await fetch(form.action, {
       method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(fields),
+      headers: { Accept: "application/json" },
+      body: data,
       signal: controller.signal,
     });
     const result = await response.json();
-    if (response.ok && (result.success === true || result.success === "true")) {
+    if (response.ok && typeof result?.next === "string" && !result.error && !result.errors) {
       status.textContent = form.dataset.sent;
       form.reset();
     } else {
-      status.textContent = /activat/i.test(result.message || "")
-        ? form.dataset.pending
-        : form.dataset.error;
+      status.textContent = form.dataset.error;
       if (draft) draft.hidden = false;
     }
   } catch {

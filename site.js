@@ -25,6 +25,14 @@ form?.addEventListener("submit", async (event) => {
   const button = form.querySelector('[type="submit"]');
   if (button.disabled) return;
   const status = document.querySelector("#mail-status");
+  const draft = document.querySelector("#mail-draft");
+  const fields = Object.fromEntries(new FormData(form));
+  if (draft) {
+    const subject = encodeURIComponent(fields._subject);
+    const body = encodeURIComponent(`${fields.proyecto}\r\n\r\n${fields.nombre}\r\n${fields.email}`);
+    draft.href = `mailto:${draft.pathname}?subject=${subject}&body=${body}`;
+    draft.hidden = true;
+  }
   button.disabled = true;
   status.textContent = form.dataset.sending;
   const controller = new AbortController();
@@ -36,7 +44,7 @@ form?.addEventListener("submit", async (event) => {
         Accept: "application/json",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      body: JSON.stringify(fields),
       signal: controller.signal,
     });
     const result = await response.json();
@@ -47,9 +55,11 @@ form?.addEventListener("submit", async (event) => {
       status.textContent = /activat/i.test(result.message || "")
         ? form.dataset.pending
         : form.dataset.error;
+      if (draft) draft.hidden = false;
     }
   } catch {
     status.textContent = form.dataset.error;
+    if (draft) draft.hidden = false;
   } finally {
     clearTimeout(timer);
     button.disabled = false;

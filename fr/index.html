@@ -260,7 +260,7 @@
             >
           </div>
           <form id="brief" action="https://formsubmit.co/info@freelance.direct" method="post"
-            data-api="https://formsubmit.co/ajax/info@freelance.direct"
+            data-api="/api/contact"
             data-sending="Envoi en cours…" data-sent="Merci. Votre demande a été envoyée." data-error="L’envoi n’a pas pu être confirmé. Réessayez ou écrivez-moi directement." data-pending="La messagerie est en attente d’activation. Pour me joindre, utilisez l’adresse indiquée à côté du formulaire.">
             <input type="hidden" name="_subject" value="freelance.direct · Contact">
             <input type="hidden" name="language" value="fr">
@@ -302,6 +302,7 @@
             </div>
             <button class="button light" type="submit">Envoyer ma demande</button>
             <p id="mail-status" role="status"></p>
+            <a id="mail-draft" class="text-link" href="mailto:info@freelance.direct" hidden>Ouvrir un brouillon d’e-mail</a>
           </form>
         </div>
       </section>

@@ -80,6 +80,7 @@
   "sending": "Wird gesendet …",
   "sent": "Vielen Dank. Ihre Anfrage wurde gesendet.",
   "failure": "Der Versand konnte nicht bestätigt werden. Versuchen Sie es erneut oder schreiben Sie mir direkt.",
+  "email_draft": "E-Mail-Entwurf öffnen",
   "pending": "Das Postfach wartet auf die Freischaltung. Sie erreichen mich über die E-Mail-Adresse neben dem Formular.",
   "privacy_summary": "Berto González (freelance.direct) verwendet Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um Ihre Anfrage zu bearbeiten. Zur Ausübung Ihrer Datenschutzrechte schreiben Sie an",
   "privacy_details": "Mehr zur Verwendung Ihrer Daten",

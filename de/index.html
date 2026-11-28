@@ -260,7 +260,7 @@
             >
           </div>
           <form id="brief" action="https://formsubmit.co/info@freelance.direct" method="post"
-            data-api="https://formsubmit.co/ajax/info@freelance.direct"
+            data-api="/api/contact"
             data-sending="Wird gesendet …" data-sent="Vielen Dank. Ihre Anfrage wurde gesendet." data-error="Der Versand konnte nicht bestätigt werden. Versuchen Sie es erneut oder schreiben Sie mir direkt." data-pending="Das Postfach wartet auf die Freischaltung. Sie erreichen mich über die E-Mail-Adresse neben dem Formular.">
             <input type="hidden" name="_subject" value="freelance.direct · Kontakt">
             <input type="hidden" name="language" value="de">
@@ -302,6 +302,7 @@
             </div>
             <button class="button light" type="submit">Anfrage senden</button>
             <p id="mail-status" role="status"></p>
+            <a id="mail-draft" class="text-link" href="mailto:info@freelance.direct" hidden>E-Mail-Entwurf öffnen</a>
           </form>
         </div>
       </section>

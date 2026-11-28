@@ -80,6 +80,7 @@
   "sending": "Enviando…",
   "sent": "Gracias. Tu consulta se ha enviado.",
   "failure": "No se ha podido confirmar el envío. Puedes volver a intentarlo o escribirme por correo.",
+  "email_draft": "Abrir un borrador de correo",
   "pending": "El buzón está pendiente de activación. Para contactar ahora, utiliza el correo que aparece junto al formulario.",
   "privacy_summary": "Berto González (freelance.direct) usa tu nombre, correo electrónico y mensaje para atender tu consulta. Para ejercer tus derechos, escribe a",
   "privacy_details": "Más información sobre el uso de tus datos",

@@ -139,11 +139,23 @@ def build(output_root=ROOT):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dist", action="store_true", help="Build a deployable site in dist/")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--dist", action="store_true", help="Build static files in dist/")
+    output.add_argument("--worker", action="store_true", help="Build the Sites Worker and its assets in dist/")
     args = parser.parse_args()
-    target = ROOT / "dist" if args.dist else ROOT
+    target = ROOT / "dist" / "client" if args.worker else ROOT / "dist" if args.dist else ROOT
     build(target)
-    if args.dist:
+    if args.dist or args.worker:
         shutil.copytree(ROOT / "assets", target / "assets", dirs_exist_ok=True)
         for filename in ("site.css", "site.js", "robots.txt"):
             shutil.copy2(ROOT / filename, target / filename)
+    if args.worker:
+        server = ROOT / "dist" / "server"
+        server.mkdir(parents=True, exist_ok=True)
+        subjects = {code: "freelance.direct · " + read_copy("locales", code)["contact"] for code in EDITIONS}
+        config = {
+            "providerUrl": f"https://formsubmit.co/ajax/{CONTACT_EMAIL}",
+            "subjects": subjects,
+        }
+        worker = (ROOT / "worker" / "index.js").read_text()
+        (server / "index.js").write_text("const contactConfig = " + json.dumps(config, ensure_ascii=False) + ";\n\n" + worker)

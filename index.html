@@ -261,7 +261,7 @@
             >
           </div>
           <form id="brief" action="https://formsubmit.co/info@freelance.direct" method="post"
-            data-api="https://formsubmit.co/ajax/info@freelance.direct"
+            data-api="/api/contact"
             data-sending="Sending…" data-sent="Thank you. Your enquiry has been sent." data-error="Your submission could not be confirmed. Please try again or email me directly." data-pending="The inbox is awaiting activation. To get in touch now, use the email address beside the form.">
             <input type="hidden" name="_subject" value="freelance.direct · Contact">
             <input type="hidden" name="language" value="en">
@@ -303,6 +303,7 @@
             </div>
             <button class="button light" type="submit">Send enquiry</button>
             <p id="mail-status" role="status"></p>
+            <a id="mail-draft" class="text-link" href="mailto:info@freelance.direct" hidden>Open an email draft</a>
           </form>
         </div>
       </section>

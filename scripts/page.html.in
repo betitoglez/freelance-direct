@@ -184,7 +184,7 @@
             >
           </div>
           <form id="brief" action="https://formsubmit.co/${contact_email}" method="post"
-            data-api="https://formsubmit.co/ajax/${contact_email}"
+            data-api="/api/contact"
             data-sending="${sending}" data-sent="${sent}" data-error="${failure}" data-pending="${pending}">
             <input type="hidden" name="_subject" value="freelance.direct · ${contact}">
             <input type="hidden" name="language" value="${language}">
@@ -226,6 +226,7 @@
             </div>
             <button class="button light" type="submit">${send}</button>
             <p id="mail-status" role="status"></p>
+            <a id="mail-draft" class="text-link" href="mailto:${contact_email}" hidden>${email_draft}</a>
           </form>
         </div>
       </section>

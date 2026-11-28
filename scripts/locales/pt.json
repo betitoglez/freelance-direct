@@ -80,6 +80,7 @@
   "sending": "A enviar…",
   "sent": "Obrigado. O seu pedido foi enviado.",
   "failure": "Não foi possível confirmar o envio. Tente novamente ou escreva-me por e-mail.",
+  "email_draft": "Abrir um rascunho de email",
   "pending": "A caixa de correio aguarda ativação. Para me contactar agora, use o e-mail junto ao formulário.",
   "privacy_summary": "Berto González (freelance.direct) utiliza o seu nome, endereço de email e mensagem para tratar do seu pedido. Para exercer os seus direitos, escreva para",
   "privacy_details": "Mais informações sobre a utilização dos seus dados",
